@@ -1,0 +1,173 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday, Mrs Ayesha Siddiqua 🎂</title>
+  <style>
+    :root{--bg1:#0f172a;--bg2:#0b1220;--accent:#ff6b6b;--accent2:#ffd166;--card:#0b1222}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{background:radial-gradient(circle at 10% 10%, #15202b 0%, var(--bg1) 25%, var(--bg2) 100%);color:#fff;display:flex;align-items:center;justify-content:center;padding:32px}
+    .container{width:100%;max-width:1100px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));border-radius:18px;padding:28px;box-shadow:0 10px 30px rgba(2,6,23,0.6);overflow:hidden;position:relative}
+    header{display:flex;gap:20px;align-items:center}
+    .logo{width:86px;height:86px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#ff9a9e);display:grid;place-items:center;font-weight:800;font-size:28px;box-shadow:0 6px 18px rgba(255,107,107,0.18);}
+    h1{font-size:34px;margin:0}
+    .subtitle{color:rgba(255,255,255,0.85);margin-top:6px;font-size:15px}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:24px;margin-top:22px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.03)}
+    .message{font-size:18px;line-height:1.45}
+    .big-number{font-size:56px;font-weight:700;margin:12px 0}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#ff9a9e);color:#101217;text-decoration:none;font-weight:700;box-shadow:0 8px 20px rgba(255,107,107,0.18)}
+    .controls{display:flex;flex-direction:column;gap:12px}
+    .small{font-size:13px;color:rgba(255,255,255,0.8)}
+    /* balloons */
+    .balloon{position:absolute;opacity:0.95}
+    /* footer */
+    footer{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:rgba(255,255,255,0.75);font-size:13px}
+    /* confetti canvas */
+    #confettiCanvas{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
+    /* responsive */
+    @media (max-width:900px){.grid{grid-template-columns:1fr;}.logo{width:70px;height:70px}.big-number{font-size:44px}}/* tasteful sparkles */
+.sparkle{position:absolute;width:6px;height:6px;border-radius:50%;background:radial-gradient(circle, #fff, rgba(255,255,255,0.1));opacity:0.9}
+
+/* gallery */
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.photo{flex:1 1 calc(50% - 8px);min-height:90px;background:linear-gradient(135deg,#111827,#0b1222);border-radius:10px;display:grid;place-items:center;color:#9aa4b2;font-size:13px}
+
+/* sparkle animation */
+@keyframes floaty{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+.float{animation:floaty 4s ease-in-out infinite}
+
+  </style>
+</head>
+<body>
+  <div class="container" id="page">
+    <canvas id="confettiCanvas"></canvas><header>
+  <div class="logo">A</div>
+  <div>
+    <h1>Happy Birthday, Mrs Ayesha Siddiqua 🎉</h1>
+    <div class="subtitle">A day for joy, cake, and the brightest wishes — made with love.</div>
+  </div>
+  <div style="margin-left:auto;text-align:right">
+    <div class="small">Made with ❤️ by your friend</div>
+    <div class="small">Date: <span id="today"></span></div>
+  </div>
+</header>
+
+<div class="grid">
+  <section class="card">
+    <div class="message">
+      <div class="big-number" id="age">✨</div>
+      <div>Dear Mrs Ayesha Siddiqua,</div>
+      <p>Wishing you a day filled with warm smiles, sweet moments and the people who love you most. May this year bring peaceful mornings, starry nights and small, perfect surprises around every corner.</p>
+      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn" id="partyBtn">Celebrate 🎈</a>
+        <a class="btn" id="musicToggle" style="background:linear-gradient(90deg,var(--accent2),#ffd9a6)">Play Wishes</a>
+        <a class="btn" id="downloadBtn" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.06)">Download</a>
+      </div>
+    </div>
+
+    <div class="gallery" aria-hidden>
+      <div class="photo">Add a photo</div>
+      <div class="photo">Add a photo</div>
+      <div class="photo">Add a photo</div>
+      <div class="photo">Add a photo</div>
+    </div>
+  </section>
+
+  <aside class="card">
+    <h3 style="margin-top:0">Fun Extras</h3>
+    <div class="controls">
+      <div class="small">Click "Celebrate" to launch confetti and balloons.</div>
+      <div class="small">Toggle wishes music (short, embedded).</div>
+      <div class="small">Use Download to save this page as a file and open it in a browser to share.</div>
+      <div style="margin-top:8px"><strong style="font-size:14px">Quick Wishes</strong>
+        <ul style="margin:8px 0 0 18px;padding:0">
+          <li>May your smile shine brighter than candles.</li>
+          <li>Health, love and tiny adventures — always.</li>
+          <li>Here’s to a year as lovely as you are.</li>
+        </ul>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<footer>
+  <div>Light the cake — make a wish ✨</div>
+  <div>Share this page with someone who loves Ayesha</div>
+</footer>
+
+<!-- balloons (SVG) -->
+<svg class="balloon" id="balloons" style="right:10px;bottom:10px;width:220px;height:300px" viewBox="0 0 200 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="60" cy="70" rx="36" ry="46" fill="#ff8fa3" opacity="0.95"/>
+  <ellipse cx="120" cy="40" rx="30" ry="38" fill="#ffd166" opacity="0.95"/>
+  <ellipse cx="90" cy="120" rx="28" ry="36" fill="#9ad0f5" opacity="0.95"/>
+</svg>
+
+<div id="sparkles"></div>
+
+  </div>  <script>
+    // populate date & age placeholder
+    const todayEl = document.getElementById('today');
+    const now = new Date();
+    todayEl.textContent = now.toLocaleDateString();
+    document.getElementById('age').textContent = 'Wishing you joy 🎂';
+
+    // confetti canvas simple
+    const canvas = document.getElementById('confettiCanvas');
+    const ctx = canvas.getContext('2d');
+    function resize(){canvas.width = page.clientWidth; canvas.height = page.clientHeight}
+    const page = document.getElementById('page');
+    resize(); window.addEventListener('resize', resize);
+
+    // small confetti particles
+    const confetti = [];
+    function spawnConfetti(){
+      for(let i=0;i<120;i++){
+        confetti.push({x:Math.random()*canvas.width,y:-20,vy:2+Math.random()*4,angle:Math.random()*360,size:6+Math.random()*8,color:['#ff6b6b','#ffd166','#9ad0f5','#c7f9cc'][Math.floor(Math.random()*4)],spin:Math.random()*0.2})
+      }
+    }
+    function render(){ctx.clearRect(0,0,canvas.width,canvas.height);for(let p of confetti){p.y += p.vy; p.x += Math.sin(p.angle)*0.8; p.angle += p.spin; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.angle); ctx.fillStyle=p.color; ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*1.6); ctx.restore();} for(let i=confetti.length-1;i>=0;i--){if(confetti[i].y>canvas.height+40) confetti.splice(i,1)} requestAnimationFrame(render)}
+    render();
+
+    // balloons floating
+    const balloons = document.getElementById('balloons');
+    balloons.classList.add('float');
+
+    document.getElementById('partyBtn').addEventListener('click', ()=>{spawnConfetti(); burstBalloons();})
+
+    function burstBalloons(){
+      // quick extra sparkle animation
+      const s = document.getElementById('sparkles');
+      for(let i=0;i<18;i++){
+        const el = document.createElement('div'); el.className='sparkle'; el.style.left=(20+Math.random()*60)+'%'; el.style.top=(20+Math.random()*60)+'%'; el.style.opacity='0.9'; el.style.transform=`translate(-50%,-50%) scale(${0.6+Math.random()*1.3})`; el.style.animation='floaty 2s ease-in-out'; s.appendChild(el);
+        setTimeout(()=>el.remove(),3500);
+      }
+    }
+
+    // tiny embedded wishes melody (data URI silent short beep sequence synthesized with WebAudio)
+    let audioOn=false; let audioCtx; let osc;
+    document.getElementById('musicToggle').addEventListener('click', ()=>{
+      if(!audioOn){
+        audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+        const notes=[523,587,659,783,880];
+        let time = audioCtx.currentTime;
+        for(let i=0;i<notes.length;i++){osc = audioCtx.createOscillator(); const gain = audioCtx.createGain(); osc.type='sine'; osc.frequency.value = notes[i]; gain.gain.value=0.12; osc.connect(gain); gain.connect(audioCtx.destination); osc.start(time); osc.stop(time+0.55); time += 0.55}
+        audioOn=true; document.getElementById('musicToggle').textContent='Playing...';
+        setTimeout(()=>{document.getElementById('musicToggle').textContent='Play Wishes'; audioOn=false}, 3200);
+      }
+    })
+
+    // download current document as HTML file
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{
+      const content = `<!doctype html>\n${document.documentElement.outerHTML}`;
+      const blob = new Blob([content], {type:'text/html'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href=url; a.download='happy_birthday_ayesha.html'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    // small accessibility: keyboard trigger
+    document.addEventListener('keydown', e=>{if(e.key===' '){spawnConfetti(); burstBalloons();}})
+  </script></body>
+</html>
