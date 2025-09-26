@@ -171,3 +171,6 @@
     document.addEventListener('keydown', e=>{if(e.key===' '){spawnConfetti(); burstBalloons();}})
   </script></body>
 </html>
+<div style="text-align:center;margin:20px 0;">
+  <img src="ayesha.jpg" alt="Mrs Ayesha Siddiqua" style="max-width:100%;height:auto;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.3)">
+</div>
